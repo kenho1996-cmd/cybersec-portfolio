@@ -5,6 +5,12 @@ tags:
 draft: false
 ---
 
-Reusable pentest notes (for example Nmap, SQL Injection, Linux PrivEsc). Add one note per technique and link to it from write-ups with wikilinks.
+Reusable pentest notes written from a defender-aware perspective: what to review, why it matters, and how to fix it. Each note is linked from related write-ups with wikilinks.
 
-<!-- TODO: add first methodology notes -->
+## Notes
+
+- [[Nmap Cheatsheet]] — scanning workflow and common options
+- [[Linux PrivEsc]] — Linux misconfiguration review and remediation
+- [[Windows PrivEsc]] — Windows misconfiguration review and remediation
+- [[SMB Enumeration]] — SMB exposure review and remediation
+- [[AD Enumeration]] — Active Directory exposure review and remediation
