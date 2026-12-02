@@ -6,11 +6,11 @@ draft: false
 ---
 
 > [!summary]
-> Aspiring Assistant Security Engineer / Junior Penetration Tester / Security Analyst based in Hong Kong. This site collects my penetration testing notes and lab write-ups. Write-ups follow an engagement-report style and always include remediation guidance.
+> Ho Ka Po (Ken) — aspiring Assistant Security Engineer / Junior Penetration Tester / Security Analyst based in Hong Kong. This site collects my penetration testing notes and lab write-ups. Write-ups follow an engagement-report style and always include remediation guidance.
 
 ## About Me
 
-I'm Ken, a CNSP- and CAP-certified analytical technologist moving into offensive security, vulnerability assessment and security operations. I hold an MSc in Biomedical Science (Distinction) and previously worked in regulated clinical laboratories, where I spent several years under ISO 15189 audit compliance, specimen chain-of-custody discipline and root-cause incident investigation. I bring the same habits to security work: documented evidence, repeatable procedures and clear escalation.
+I'm Ho Ka Po (Ken), a CNSP- and CAP-certified analytical technologist moving into offensive security, vulnerability assessment and security operations. I hold an MSc in Biomedical Science (Distinction) and previously worked in regulated clinical laboratories, where I spent several years under ISO 15189 audit compliance, specimen chain-of-custody discipline and root-cause incident investigation. I bring the same habits to security work: documented evidence, repeatable procedures and clear escalation.
 
 **Languages:** Cantonese (native), English (IELTS 7.5), Mandarin (fluent), Japanese (JLPT N1)
 
