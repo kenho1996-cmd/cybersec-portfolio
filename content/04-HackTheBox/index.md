@@ -2,10 +2,10 @@
 title: "Hack The Box"
 tags:
   - index
-  - hackthebox
-draft: true
+draft: false
 ---
 
-Retired Hack The Box machine write-ups only. Never publish write-ups for active machines.
+> [!info] Coming soon
+> Retired Hack The Box machine write-ups only. Active machines are never published. Write-ups will be added here once I have completed labs with evidence worth publishing.
 
-<!-- TODO: add first write-up after a machine is retired -->
+<!-- TODO: add first write-up -->
