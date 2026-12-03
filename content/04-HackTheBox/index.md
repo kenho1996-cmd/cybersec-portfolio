@@ -3,7 +3,7 @@ title: "Hack The Box"
 tags:
   - index
   - hackthebox
-draft: false
+draft: true
 ---
 
 Retired Hack The Box machine write-ups only. Never publish write-ups for active machines.
