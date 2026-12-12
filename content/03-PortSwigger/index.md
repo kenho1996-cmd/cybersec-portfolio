@@ -14,5 +14,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - [[SQL Injection - UNION Attack Determining Columns]] — determining the column count of a query as the first step of a UNION attack
 - [[SQL Injection - UNION Attack Finding a Text Column]] — identifying which column accepts text, needed before extracting data with a UNION attack
 - [[SQL Injection - UNION Attack Retrieving Data from Other Tables]] — using a UNION attack to read the `users` table and logging in with the extracted administrator credentials
+- [[SQL Injection - UNION Attack Retrieving Multiple Values in a Single Column]] — concatenating username and password into one text column to work around a single-text-column limitation
 
 More labs coming soon.
