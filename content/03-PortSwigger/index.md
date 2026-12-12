@@ -13,5 +13,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - [[SQL Injection - Login Bypass]] — SQL injection in a login form bypassing authentication as the administrator
 - [[SQL Injection - UNION Attack Determining Columns]] — determining the column count of a query as the first step of a UNION attack
 - [[SQL Injection - UNION Attack Finding a Text Column]] — identifying which column accepts text, needed before extracting data with a UNION attack
+- [[SQL Injection - UNION Attack Retrieving Data from Other Tables]] — using a UNION attack to read the `users` table and logging in with the extracted administrator credentials
 
 More labs coming soon.
