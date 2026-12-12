@@ -13,7 +13,7 @@ draft: false
 > [!summary]
 > **Executive Summary:** This lab's query only returns one column capable of holding string data, which would normally limit a UNION attack to extracting a single value per row. By concatenating multiple columns together with a separator string, I retrieved both the username and password hash from the `users` table through that single text column, then split the result to log in as `administrator`. Overall risk: **Critical** (the single-text-column limitation does not meaningfully protect the database — it only requires one extra concatenation step).
 
-Lab: PortSwigger Web Security Academy, *SQL injection UNION attack, retrieving multiple values in a single column* (Apprentice). The lab instance address, session cookies, CSRF tokens and irrelevant request headers are redacted from the screenshots. The extracted username/password values are the lab's own synthetic per-instance test data and are shown because they are the technical evidence this lab is about.
+Lab: PortSwigger Web Security Academy, *SQL injection UNION attack, retrieving multiple values in a single column* (Apprentice). The lab instance address, session cookies, CSRF tokens and irrelevant request headers are redacted from the screenshots. The extracted username/password values are the lab's own synthetic per-instance test data and are shown because they are the technical evidence this lab is about. I followed PortSwigger's own published solution steps for this lab; the write-up below records what I did and observed while following them.
 
 ## Reconnaissance & Enumeration
 
