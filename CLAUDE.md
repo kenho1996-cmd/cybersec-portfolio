@@ -60,6 +60,10 @@ Before setting `draft: false` or pushing to GitHub, ALWAYS verify:
    - Focus on reasoning, technique, evidence and remediation, not on copy-paste answers.
 4. **Asset Verification:**
    - Confirm every `![[image.png]]` referenced in the article exists in `content/attachments/`.
+5. **PortSwigger Lab Screenshots — Non-Redacted + Highlighted (standing rule):**
+   - For `content/03-PortSwigger/` write-ups, do **NOT** black-box/redact screenshots. PortSwigger lab instances are single-use, disposable, auto-generated, and torn down after use, so the lab hostname, session cookies, CSRF tokens, and `TrackingId` values shown have no reuse value.
+   - Instead, use the original unredacted screenshot and draw a **red outline rectangle** (not filled) around the key evidence in each image (payload, status code, cookie/session value, extracted credentials, lab-solved badge, etc.) using `System.Drawing` (`Pen` red, 4px, `DrawRectangle`). Overwrite the same attachment filename so existing `![[...]]` embeds keep working.
+   - This rule applies **only** to PortSwigger lab screenshots. The redaction rules in 5.2 still apply in full to markdown/text content (real IPs, personal paths, etc.) and to screenshots from any other platform (TryHackMe, HTB).
 
 ## 6. Common Commands
 - **Local preview:** `npx quartz build --serve`
