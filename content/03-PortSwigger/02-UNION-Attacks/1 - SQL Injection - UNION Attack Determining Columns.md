@@ -16,7 +16,7 @@ Lab: PortSwigger Web Security Academy, *SQL injection UNION attack, determining 
 
 ## Reconnaissance & Enumeration
 
-- The shop lists products by category through `GET /filter?category=<name>`, the same injection point used in the WHERE-clause lab (see [[SQL Injection - WHERE Clause Hidden Data]]).
+- The shop lists products by category through `GET /filter?category=<name>`, the same injection point used in the WHERE-clause lab (see [[1 - SQL Injection - WHERE Clause Hidden Data|SQL Injection - WHERE Clause Hidden Data]]).
 - Baseline: selecting the "Tech gifts" category returns 4 products (3D Voice Assistants, Picture Box, Robot Home Security Buddy, Eye Projectors).
 
 ![[sqli-union1-1-baseline-page.png]]
@@ -75,4 +75,4 @@ This time the response was `HTTP/2 200 OK`, with a larger response body (4,030 b
 - Determining the column count is normally the first step of a UNION-based SQL injection attack, before any data extraction is attempted.
 - A `500` vs `200` response difference is itself useful signal in a black-box test, even before reading any response content.
 - `ORDER BY` with an increasing column number is a common alternative technique for the same goal; `UNION SELECT NULL,NULL,...` was the technique used here, per the lab's intended solution.
-- Related notes: [[SQL Injection - WHERE Clause Hidden Data]], [[SQL Injection - Login Bypass]].
+- Related notes: [[1 - SQL Injection - WHERE Clause Hidden Data|SQL Injection - WHERE Clause Hidden Data]], [[2 - SQL Injection - Login Bypass|SQL Injection - Login Bypass]].

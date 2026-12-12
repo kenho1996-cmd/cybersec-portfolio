@@ -32,7 +32,7 @@ Lab: PortSwigger Web Security Academy, *SQL injection UNION attack, retrieving m
 
 ## Exploitation
 
-1. **Determine the column count and which column accepts text.** Following the same process as [[SQL Injection - UNION Attack Determining Columns]] and [[SQL Injection - UNION Attack Finding a Text Column]], I found the query returns two columns, but only the second accepts text:
+1. **Determine the column count and which column accepts text.** Following the same process as [[1 - SQL Injection - UNION Attack Determining Columns|SQL Injection - UNION Attack Determining Columns]] and [[2 - SQL Injection - UNION Attack Finding a Text Column|SQL Injection - UNION Attack Finding a Text Column]], I found the query returns two columns, but only the second accepts text:
 
 ```http
 GET /filter?category=Pets'+UNION+SELECT+NULL,'abc'--  HTTP/2
@@ -82,5 +82,5 @@ The response rendered the concatenated values inline with the product listing, e
 
 - Limiting a vulnerable query to one text-capable column is not a meaningful mitigation — string concatenation lets an attacker pack an arbitrary number of fields into that single column.
 - A consistent, unlikely-to-collide separator (here `~`) is what makes the concatenated output usable afterward; without it, multiple extracted fields would run together unreadably.
-- This is a direct variation on [[SQL Injection - UNION Attack Retrieving Data from Other Tables]] — same cross-table read, adapted to a narrower column count by combining values rather than needing a separate column per value.
-- Related notes: [[SQL Injection - UNION Attack Determining Columns]], [[SQL Injection - UNION Attack Finding a Text Column]], [[SQL Injection - UNION Attack Retrieving Data from Other Tables]], [[SQL Injection - Login Bypass]], [[SQL Injection - WHERE Clause Hidden Data]].
+- This is a direct variation on [[3 - SQL Injection - UNION Attack Retrieving Data from Other Tables|SQL Injection - UNION Attack Retrieving Data from Other Tables]] — same cross-table read, adapted to a narrower column count by combining values rather than needing a separate column per value.
+- Related notes: [[1 - SQL Injection - UNION Attack Determining Columns|SQL Injection - UNION Attack Determining Columns]], [[2 - SQL Injection - UNION Attack Finding a Text Column|SQL Injection - UNION Attack Finding a Text Column]], [[3 - SQL Injection - UNION Attack Retrieving Data from Other Tables|SQL Injection - UNION Attack Retrieving Data from Other Tables]], [[2 - SQL Injection - Login Bypass|SQL Injection - Login Bypass]], [[1 - SQL Injection - WHERE Clause Hidden Data|SQL Injection - WHERE Clause Hidden Data]].

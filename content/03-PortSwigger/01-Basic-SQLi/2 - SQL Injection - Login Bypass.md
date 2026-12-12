@@ -84,4 +84,4 @@ csrf=<redacted>&username=administrator'--&password=''
 - A successful bypass returns a real session for the privileged account, so session handling (rotation after login, secure cookie flags) matters as much as the login check itself.
 - Comment sequences turn conditions written after the injection point into something the attacker controls, so authentication checks must not rely on trailing SQL.
 - Parameterised queries address the root cause; filtering or blocking characters does not.
-- Related notes: [[SQL Injection - WHERE Clause Hidden Data]] (the same flaw class in a search filter).
+- Related notes: [[1 - SQL Injection - WHERE Clause Hidden Data|SQL Injection - WHERE Clause Hidden Data]] (the same flaw class in a search filter).

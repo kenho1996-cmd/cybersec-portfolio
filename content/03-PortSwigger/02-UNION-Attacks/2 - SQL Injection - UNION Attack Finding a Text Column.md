@@ -10,7 +10,7 @@ draft: false
 ---
 
 > [!summary]
-> **Executive Summary:** Building on the column-count technique from [[SQL Injection - UNION Attack Determining Columns]], this lab required identifying *which* of the query's columns can hold attacker-controlled text, as a precondition for extracting arbitrary data with a UNION attack. I confirmed the query returns three columns, then tried a string value in each column position in turn until one was accepted without error. Overall risk: **High** (confirms a specific column is usable as a data-exfiltration channel for a UNION-based attack).
+> **Executive Summary:** Building on the column-count technique from [[1 - SQL Injection - UNION Attack Determining Columns|SQL Injection - UNION Attack Determining Columns]], this lab required identifying *which* of the query's columns can hold attacker-controlled text, as a precondition for extracting arbitrary data with a UNION attack. I confirmed the query returns three columns, then tried a string value in each column position in turn until one was accepted without error. Overall risk: **High** (confirms a specific column is usable as a data-exfiltration channel for a UNION-based attack).
 
 Lab: PortSwigger Web Security Academy, *SQL injection UNION attack, finding a column containing text* (Apprentice). The lab instance address, session cookie and CSRF-irrelevant headers are redacted from the screenshots. I followed PortSwigger's own published solution steps for this lab (confirm the column count with an all-`NULL` UNION, then replace each `NULL` in turn with the lab's provided random string until one position is accepted); the write-up below records what I did and observed while following them.
 
@@ -82,4 +82,4 @@ This returned `HTTP/2 200 OK` with a markedly larger response body (8,170 bytes,
 - Determining the column count is necessary but not sufficient for a UNION-based data extraction attack; the attacker also needs at least one column whose underlying type accepts text, to carry extracted string data back in the response.
 - A `500` response when testing a given column position means a type mismatch (commonly numeric vs string), not necessarily that the column count is wrong — the column count was already confirmed correct in step 1.
 - Testing one column at a time, keeping the others as `NULL`, isolates exactly which position failed; changing several at once would make the error ambiguous.
-- Related notes: [[SQL Injection - UNION Attack Determining Columns]], [[SQL Injection - WHERE Clause Hidden Data]], [[SQL Injection - Login Bypass]].
+- Related notes: [[1 - SQL Injection - UNION Attack Determining Columns|SQL Injection - UNION Attack Determining Columns]], [[1 - SQL Injection - WHERE Clause Hidden Data|SQL Injection - WHERE Clause Hidden Data]], [[2 - SQL Injection - Login Bypass|SQL Injection - Login Bypass]].
