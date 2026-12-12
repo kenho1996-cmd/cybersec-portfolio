@@ -52,11 +52,11 @@ csrf=<redacted>&username=administrator'--&password=''
 
 *Burp Repeater: injected username and the `302` redirect to the administrator's account page (cookies and tokens redacted). The browser on the left still shows the earlier failed attempt because it had not been refreshed.*
 
-5. **Lab status.** After the injected login the lab changed to "Solved".
+5. **Using the administrator session.** I replaced the `session` cookie in the Repeater request with the new session cookie issued by the `302` response (the administrator's session) and sent the request again. After this step the lab changed to "Solved".
 
 ![[sqli-login-bypass-5-lab-solved.png]]
 
-*Lab solved. The Repeater response on the right is a later replay of the same body with the newly issued session cookie: `400 Bad Request` with "Invalid CSRF token (session does not contain a CSRF token)". This shows the application validates the CSRF token per session; it is unrelated to the SQL injection itself.*
+*Lab solved. The Repeater request carries the administrator session cookie (redacted). The response shown on the right to this replay is `400 Bad Request` with "Invalid CSRF token (session does not contain a CSRF token)": the replayed body still contained the old CSRF token, which no longer matched the new session. I have not tested what role this response played in the lab being marked solved.*
 
 ## Remediation
 
@@ -72,7 +72,8 @@ csrf=<redacted>&username=administrator'--&password=''
 ## Lessons Learned
 
 - A login form is a high-value injection point: the same bug that exposes data can also hand out authentication.
-- The CSRF token did not stop this attack. CSRF protection and SQL injection protection address different problems, and both are needed.
+- The CSRF token did not stop this attack, because the injection happened inside a valid, token-bearing request. CSRF protection and SQL injection protection address different problems, and both are needed.
+- A successful bypass returns a real session for the privileged account, so session handling (rotation after login, secure cookie flags) matters as much as the login check itself.
 - Comment sequences turn conditions written after the injection point into something the attacker controls, so authentication checks must not rely on trailing SQL.
 - Parameterised queries address the root cause; filtering or blocking characters does not.
 - Related notes: [[SQL Injection - WHERE Clause Hidden Data]] (the same flaw class in a search filter).
