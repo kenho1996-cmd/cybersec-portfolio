@@ -24,6 +24,7 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 ### Blind SQL Injection
 
 - Lab 1: [[1 - SQL Injection - Blind, Conditional Responses|SQL Injection - Blind, Conditional Responses]] — extracting the administrator password character-by-character using a true/false response oracle, with no visible query output
+- Lab 2: [[2 - SQL Injection - Blind, Conditional Errors|SQL Injection - Blind, Conditional Errors]] — using a forced database error (HTTP 500 vs 200) as the true/false oracle instead of a content difference
 
 ### XML Encoding
 
