@@ -10,5 +10,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 ## Write-ups
 
 - [[SQL Injection - WHERE Clause Hidden Data]] — SQL injection in a category filter exposing hidden products
+- [[SQL Injection - Login Bypass]] — SQL injection in a login form bypassing authentication as the administrator
 
 More labs coming soon.
