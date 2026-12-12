@@ -21,4 +21,8 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 3: [[3 - SQL Injection - UNION Attack Retrieving Data from Other Tables|SQL Injection - UNION Attack Retrieving Data from Other Tables]] — using a UNION attack to read the `users` table and logging in with the extracted administrator credentials
 - Lab 4: [[4 - SQL Injection - UNION Attack Retrieving Multiple Values in a Single Column|SQL Injection - UNION Attack Retrieving Multiple Values in a Single Column]] — concatenating username and password into one text column to work around a single-text-column limitation
 
+### Blind SQL Injection
+
+- Lab 1: [[1 - SQL Injection - Blind, Conditional Responses|SQL Injection - Blind, Conditional Responses]] — extracting the administrator password character-by-character using a true/false response oracle, with no visible query output
+
 More labs coming soon.
