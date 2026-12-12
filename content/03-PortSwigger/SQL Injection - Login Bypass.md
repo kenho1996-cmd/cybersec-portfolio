@@ -56,7 +56,7 @@ csrf=<redacted>&username=administrator'--&password=''
 
 ![[sqli-login-bypass-5-lab-solved.png]]
 
-*Lab solved. The Repeater request carries the administrator session cookie (redacted). The response shown on the right to this replay is `400 Bad Request` with "Invalid CSRF token (session does not contain a CSRF token)": the replayed body still contained the old CSRF token, which no longer matched the new session. The lab was marked solved by this final send even though this particular response was an error; I did not investigate why the lab registered it.*
+*Lab solved. The Repeater request carries the administrator session cookie (redacted). The response shown on the right to this replay is `400 Bad Request` with "Invalid CSRF token (session does not contain a CSRF token)": the replayed body still contained the old CSRF token, which no longer matched the new session. The lab was marked solved by this final send even though this particular response was an error. My interpretation (not separately verified): presenting the administrator session cookie counted as being logged in as the administrator, so the lab registered the goal as met regardless of the CSRF error on this replay.*
 
 ## Remediation
 
