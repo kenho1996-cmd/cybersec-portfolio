@@ -25,4 +25,8 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 
 - Lab 1: [[1 - SQL Injection - Blind, Conditional Responses|SQL Injection - Blind, Conditional Responses]] — extracting the administrator password character-by-character using a true/false response oracle, with no visible query output
 
+### XML Encoding
+
+- Lab 1: [[1 - SQL Injection - Filter Bypass via XML Encoding|SQL Injection - Filter Bypass via XML Encoding]] — bypassing a keyword-based WAF by encoding the SQL injection payload as XML character entities
+
 More labs coming soon.
