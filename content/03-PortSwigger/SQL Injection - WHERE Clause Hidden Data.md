@@ -32,14 +32,23 @@ GET /filter?category=Gifts' OR 1=1 -- HTTP/2
 ```
 
 2. The single quote closes the string literal, `OR 1=1` makes the `WHERE` condition always true, and `--` comments out the rest of the query (including the `released = 1` restriction described in the lab).
-3. The response rendered normally (HTTP response of about 11.7 KB) with the payload echoed in the page heading and a product list that includes items beyond the original Gifts listing.
+3. The response rendered normally (HTTP response of about 11.7 KB) with the payload echoed in the page heading and a product list that includes items beyond the original Gifts listing (see Result).
 
 ![[sqli-where-hidden-data-2-burp-repeater.png]]
 
 *Burp Repeater: injected `category` value and the rendered response. Host, cookie and referer are redacted.*
 
-<!-- TODO: add screenshot of the lab solved banner (the baseline screenshot still shows "Not solved") -->
-<!-- TODO: add a side-by-side count of products returned before vs after the payload, to show the hidden items explicitly -->
+## Result
+
+The lab description page shows the lab as **Solved** after the injected request was sent.
+
+![[sqli-where-hidden-data-3-lab-solved.png]]
+
+*Lab page after the attack: status "Solved".*
+
+**Before vs after:** the baseline Gifts page screenshot shows three products (Snow Delivered To Your Door, High-End Gift Wrapping, Couple's Umbrella). The response to the injected request shows additional products that are not among them, such as "There's No Place Like Gnome", "Vintage Neck Defender" and "Lightbulb Moments", confirming that the original filter no longer applied.
+
+<!-- TODO: add exact product counts before and after (the screenshots are cropped, so I have not stated totals) -->
 
 ## Remediation
 
