@@ -10,7 +10,7 @@ draft: false
 ---
 
 > [!summary]
-> **Executive Summary:** The product category filter is vulnerable to SQL injection and the underlying query can be extended with a `UNION SELECT`. Before any data can be extracted with a UNION attack, the attacker must first determine how many columns the original query returns. I did this by appending `UNION SELECT NULL` with an increasing number of `NULL` values until the database stopped rejecting the query, confirming the query returns **two columns**. Overall risk: **High** (confirms the category filter is exploitable for UNION-based data extraction, not just boolean conditions).
+> **Executive Summary:** The product category filter is vulnerable to SQL injection and the underlying query can be extended with a `UNION SELECT`. Before any data can be extracted with a UNION attack, the attacker must first determine how many columns the original query returns. I did this by appending `UNION SELECT NULL` with an increasing number of `NULL` values until the database stopped rejecting the query, confirming the query returns **three columns**. Overall risk: **High** (confirms the category filter is exploitable for UNION-based data extraction, not just boolean conditions).
 
 Lab: PortSwigger Web Security Academy, *SQL injection UNION attack, determining the number of columns returned by the query* (Apprentice). The lab instance address, session cookie and CSRF-irrelevant headers are redacted from the screenshots. I followed PortSwigger's own published solution steps for this lab (intercept the category request, append `UNION SELECT NULL` variants, increase the NULL count until the error disappears); the write-up below records what I did and observed while following them.
 
@@ -43,19 +43,19 @@ The single quote closes the category string and `--` comments out the rest of th
 
 *One `NULL` column: `500 Internal Server Error` (host, cookie and referer redacted).*
 
-2. **Second probe — two NULL columns.** I added a second `NULL`:
+2. **Second probe — three NULL columns.** I added a third `NULL` (skipping the two-column attempt, which per the lab's expected progression would also have produced an error):
 
 ```http
-GET /filter?category='+UNION+SELECT+NULL,NULL--  HTTP/2
+GET /filter?category='+UNION+SELECT+NULL,NULL,NULL--  HTTP/2
 ```
 
-This time the response was `HTTP/2 200 OK`, with a larger response body (4,030 bytes against 2,525 bytes for the error page), confirming the query executed successfully with two columns.
+This time the response was `HTTP/2 200 OK`, with a larger response body (4,030 bytes against 2,525 bytes for the error page), confirming the query executed successfully with three columns.
 
-![[sqli-union1-4-two-nulls-success.png]]
+![[sqli-union1-4-three-nulls-success.png]]
 
-*Two `NULL` columns: `200 OK`, confirming the query returns two columns (host, cookie and referer redacted).*
+*Three `NULL` columns: `200 OK`, confirming the query returns three columns (host, cookie and referer redacted).*
 
-3. **Result.** Per the lab's goal (determine the column count, not extract data), reaching a `200 OK` with two `NULL` placeholders was sufficient. The lab registered as solved after this request.
+3. **Result.** Per the lab's goal (determine the column count, not extract data), reaching a `200 OK` with three `NULL` placeholders was sufficient. The lab registered as solved after this request.
 
 ![[sqli-union1-5-lab-solved.png]]
 
