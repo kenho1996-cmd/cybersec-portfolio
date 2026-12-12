@@ -52,11 +52,11 @@ csrf=<redacted>&username=administrator'--&password=''
 
 *Burp Repeater: injected username and the `302` redirect to the administrator's account page (cookies and tokens redacted). The browser on the left still shows the earlier failed attempt because it had not been refreshed.*
 
-5. **Using the administrator session.** I replaced the `session` cookie in the Repeater request with the new session cookie issued by the `302` response (the administrator's session) and sent the request again. After this step the lab changed to "Solved".
+5. **Using the administrator session.** I replaced the `session` cookie in the Repeater request with the new session cookie issued by the `302` response (the administrator's session) and sent the request again. The lab changed to "Solved" at this final send.
 
 ![[sqli-login-bypass-5-lab-solved.png]]
 
-*Lab solved. The Repeater request carries the administrator session cookie (redacted). The response shown on the right to this replay is `400 Bad Request` with "Invalid CSRF token (session does not contain a CSRF token)": the replayed body still contained the old CSRF token, which no longer matched the new session. I have not tested what role this response played in the lab being marked solved.*
+*Lab solved. The Repeater request carries the administrator session cookie (redacted). The response shown on the right to this replay is `400 Bad Request` with "Invalid CSRF token (session does not contain a CSRF token)": the replayed body still contained the old CSRF token, which no longer matched the new session. The lab was marked solved by this final send even though this particular response was an error; I did not investigate why the lab registered it.*
 
 ## Remediation
 
