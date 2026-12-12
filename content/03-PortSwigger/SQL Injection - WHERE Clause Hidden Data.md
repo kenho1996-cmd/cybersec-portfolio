@@ -46,9 +46,11 @@ The lab description page shows the lab as **Solved** after the injected request 
 
 *Lab page after the attack: status "Solved".*
 
-**Before vs after:** the baseline Gifts page screenshot shows three products (Snow Delivered To Your Door, High-End Gift Wrapping, Couple's Umbrella). The response to the injected request shows additional products that are not among them, such as "There's No Place Like Gnome", "Vintage Neck Defender" and "Lightbulb Moments", confirming that the original filter no longer applied.
+**Before vs after:** the baseline Gifts page returned **3 products**. After the injected request the application returned **8 products**: There's No Place Like Gnome, Vintage Neck Defender, High-End Gift Wrapping, Lightbulb Moments, Caution Sign, Gym Suit, Baby Minding Shoes and Conversation Controlling Lemon. The extra items were not part of the original Gifts listing, confirming that the original filter no longer applied.
 
-<!-- TODO: add exact product counts before and after (the screenshots are cropped, so I have not stated totals) -->
+![[sqli-where-hidden-data-4-all-products.png]]
+
+*Rendered response to the injected request showing all 8 products.*
 
 ## Remediation
 
