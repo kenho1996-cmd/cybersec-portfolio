@@ -7,13 +7,18 @@ draft: false
 
 PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots (with lab hosts and cookies redacted) and a remediation section.
 
-## Write-ups
+## SQL Injection
 
-- [[SQL Injection - WHERE Clause Hidden Data]] — SQL injection in a category filter exposing hidden products
-- [[SQL Injection - Login Bypass]] — SQL injection in a login form bypassing authentication as the administrator
-- [[SQL Injection - UNION Attack Determining Columns]] — determining the column count of a query as the first step of a UNION attack
-- [[SQL Injection - UNION Attack Finding a Text Column]] — identifying which column accepts text, needed before extracting data with a UNION attack
-- [[SQL Injection - UNION Attack Retrieving Data from Other Tables]] — using a UNION attack to read the `users` table and logging in with the extracted administrator credentials
-- [[SQL Injection - UNION Attack Retrieving Multiple Values in a Single Column]] — concatenating username and password into one text column to work around a single-text-column limitation
+### Basic SQL Injection
+
+- Lab 1: [[SQL Injection - WHERE Clause Hidden Data]] — SQL injection in a category filter exposing hidden products
+- Lab 2: [[SQL Injection - Login Bypass]] — SQL injection in a login form bypassing authentication as the administrator
+
+### UNION Attacks
+
+- Lab 1: [[SQL Injection - UNION Attack Determining Columns]] — determining the column count of a query as the first step of a UNION attack
+- Lab 2: [[SQL Injection - UNION Attack Finding a Text Column]] — identifying which column accepts text, needed before extracting data with a UNION attack
+- Lab 3: [[SQL Injection - UNION Attack Retrieving Data from Other Tables]] — using a UNION attack to read the `users` table and logging in with the extracted administrator credentials
+- Lab 4: [[SQL Injection - UNION Attack Retrieving Multiple Values in a Single Column]] — concatenating username and password into one text column to work around a single-text-column limitation
 
 More labs coming soon.
