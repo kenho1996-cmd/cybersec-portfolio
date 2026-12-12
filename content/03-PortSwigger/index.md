@@ -5,7 +5,10 @@ tags:
 draft: false
 ---
 
-> [!info] Coming soon
-> PortSwigger Web Security Academy lab write-ups. Write-ups will be added here once I have completed labs with evidence worth publishing.
+PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots (with lab hosts and cookies redacted) and a remediation section.
 
-<!-- TODO: add first write-up -->
+## Write-ups
+
+- [[SQL Injection - WHERE Clause Hidden Data]] — SQL injection in a category filter exposing hidden products
+
+More labs coming soon.
