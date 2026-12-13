@@ -165,6 +165,10 @@ Reading `Payload 1` (offset) and `Payload 2` (character) for each of the 20 high
 
 *Login form: username `administrator`, password field filled with the recovered 20-character password.*
 
+![[bsqli2-18-lab-solved.png]]
+
+*Lab solved: `LAB Solved` badge and "Congratulations, you solved the lab!" banner after logging in as `administrator`.*
+
 ## Remediation
 
 | Finding | Root cause | Fix |
