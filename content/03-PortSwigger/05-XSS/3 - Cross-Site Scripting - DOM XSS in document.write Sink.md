@@ -24,25 +24,27 @@ Lab: PortSwigger Web Security Academy, *DOM XSS in `document.write` sink using s
 
 ## Exploitation
 
-1. **Probe the sink with an inert value first.** Rather than guessing the output context blind, I submitted a harmless marker value (`1232232`) as the search term and used the browser DevTools Inspector to see exactly how `document.write` rendered it into the page — specifically, whether it landed inside an HTML attribute, inside a tag body, or somewhere else.
+1. **Probe the sink with a random alphanumeric string first.** Rather than guessing the output context blind, I entered a harmless marker value (`1232232`) into the search box.
 
 ![[xss3-2-devtools-baseline-probe.png]]
 
-*Baseline probe: search term `1232232` submitted, DevTools Inspector open on the rendered `<input>` element to observe exactly how `document.write` placed the value in the page's HTML.*
+*Probe value `1232232` entered into the search box before submission.*
 
-2. **Craft a payload for the discovered context.** The probe showed the value is written inside an HTML attribute (the search box's own `value` attribute, echoed back as a "tracking" element), so a plain `<script>` tag wouldn't work — it would just be inert attribute text. Breaking out of the attribute first, closing the tag, and opening a new element with an `onload` event handler solves that:
+2. **Inspect the rendered element to find the exact injection context.** After submitting, the DevTools Inspector shows the page's `trackSearch()` function calling `document.write('<img src="/resources/images/tracker.gif?searchTerms=' + query + '">')` — and the resulting DOM confirms the probe value landed inside the `src` attribute of a dynamically written `<img>` tag: `<img src="/resources/images/tracker.gif?searchTerms=123">`.
+
+![[xss3-3-injection-context-img-src.png]]
+
+*DevTools Inspector: the `trackSearch()` function's `document.write` call (top box) and the resulting `<img src="...searchTerms=123">` element (bottom box) — confirming the source/sink pair writes the search term into an `img` tag's `src` attribute.*
+
+3. **Craft a payload for that attribute context.** Since the value lands inside a quoted `src` attribute rather than a tag body, a plain `<script>` tag wouldn't work — it would just be inert attribute text. Breaking out of the attribute first, closing the tag, and opening a new element with an `onload` event handler solves that:
 
    ```html
    "><svg onload=alert(1)>
    ```
 
-   The leading `">` closes the quoted attribute and the enclosing tag; `<svg onload=alert(1)>` is a self-contained element whose `onload` event fires as soon as the browser parses and renders it — no `<script>` tag required, which also sidesteps any filter that only blocks `<script>` specifically.
+   The leading `">` closes the quoted `src` attribute and the enclosing `<img>` tag; `<svg onload=alert(1)>` is a self-contained element whose `onload` event fires as soon as the browser parses and renders it — no `<script>` tag required, which also sidesteps any filter that only blocks `<script>` specifically.
 
-![[xss3-3-payload-entered.png]]
-
-*Payload `"><svg onload=alert(1)>` entered as the search term — breaks out of the attribute context identified in the probe step, rather than injecting a `<script>` tag directly.*
-
-3. **Submit and confirm execution.** Because this is a DOM-based sink, the payload executes client-side as soon as `document.write` renders it — there's no server round-trip required for the script itself to run, only for the page to load with the malicious query string attached.
+4. **Submit and confirm execution.** Because this is a DOM-based sink, the payload executes client-side as soon as `document.write` renders it — there's no server round-trip required for the script itself to run, only for the page to load with the malicious query string attached.
 
 ![[xss3-4-search-results-lab-solved.png]]
 
