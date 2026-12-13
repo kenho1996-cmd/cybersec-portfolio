@@ -53,6 +53,19 @@ Lab: PortSwigger Web Security Academy, *Reflected XSS into a JavaScript string w
 
 *Burp Repeater: request `GET /?search='-alert(1)-'` (request line highlighted) with the rendered response showing `LAB Solved` and the reflected `-al...` search-results text.*
 
+4. **Confirm the exact injection context from the raw response source.** Viewing the same Repeater response's **Raw** tab (and the Inspector's decoded-parameter view) shows the precise line the search term lands in:
+
+   ```js
+   var searchTerms = ''-alert(1)-'';
+   document.write('<img src="/resources/images/tracker.gif?searchTerms='+encodeURIComponent(searchTerms)+'">');
+   ```
+
+   This confirms the reasoning in steps 1–2 directly: the payload closed the original `''` string, spliced in `-alert(1)-` as a live expression, and reopened a dummy string so the `var searchTerms = ...;` statement still parses — exactly as intended, with no angle brackets involved anywhere in the injected line.
+
+![[xss9-5-injection-context-script.png]]
+
+*Burp Repeater response (Raw tab): the exact injected line, `var searchTerms = ''-alert(1)-'';`, confirming the payload broke out of the JavaScript string literal rather than any HTML tag.*
+
 ## Remediation
 
 | Finding | Root cause | Fix |
