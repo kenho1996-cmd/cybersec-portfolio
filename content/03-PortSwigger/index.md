@@ -45,5 +45,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 ## Access Control
 
 - Lab 1: [[1 - Access Control - Unprotected Admin Functionality|Access Control - Unprotected Admin Functionality]] — an admin panel with no authentication or authorization check, its path disclosed via `robots.txt`'s `Disallow` directive
+- Lab 2: [[2 - Access Control - Unprotected Admin Functionality with Unpredictable URL|Access Control - Unprotected Admin Functionality with Unpredictable URL]] — an unguessable admin-panel URL hardcoded in plaintext client-side JavaScript, disclosed by simply reading the page's own source
 
 More labs coming soon.
