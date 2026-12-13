@@ -47,5 +47,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 1: [[1 - Access Control - Unprotected Admin Functionality|Access Control - Unprotected Admin Functionality]] — an admin panel with no authentication or authorization check, its path disclosed via `robots.txt`'s `Disallow` directive
 - Lab 2: [[2 - Access Control - Unprotected Admin Functionality with Unpredictable URL|Access Control - Unprotected Admin Functionality with Unpredictable URL]] — an unguessable admin-panel URL hardcoded in plaintext client-side JavaScript, disclosed by simply reading the page's own source
 - Lab 3: [[3 - Access Control - User Role Controlled by Request Parameter|Access Control - User Role Controlled by Request Parameter]] — privilege escalation to administrator by editing a forgeable, client-supplied `Admin=false` cookie to `Admin=true`
+- Lab 4: [[4 - Access Control - User Role Can Be Modified in User Profile|Access Control - User Role Can Be Modified in User Profile]] — mass-assignment privilege escalation by adding an undisclosed-but-discovered `"roleid":2` field to an unrelated email-update request
 
 More labs coming soon.
