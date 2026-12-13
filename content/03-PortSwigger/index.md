@@ -38,5 +38,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 4: [[4 - Cross-Site Scripting - DOM XSS in innerHTML Sink|Cross-Site Scripting - DOM XSS in innerHTML Sink]] — DOM-based XSS via `location.search` → `innerHTML`, using `<img src=1 onerror=alert(1)>` since `innerHTML` won't execute an inserted `<script>` tag
 - Lab 5: [[5 - Cross-Site Scripting - DOM XSS in jQuery Anchor href Attribute Sink|Cross-Site Scripting - DOM XSS in jQuery Anchor href Attribute Sink]] — DOM-based XSS via `location.search` → a jQuery-set anchor `href`, using a `javascript:alert(document.cookie)` URL instead of HTML/script injection
 - Lab 6: [[6 - Cross-Site Scripting - DOM XSS in jQuery Selector Sink via hashchange Event|Cross-Site Scripting - DOM XSS in jQuery Selector Sink via hashchange Event]] — DOM-based XSS via `location.hash` → jQuery's `$()` selector, delivered through the exploit server using a self-triggering iframe to fire a `hashchange` event after page load
+- Lab 7: [[7 - Cross-Site Scripting - Reflected XSS into Attribute with Angle Brackets HTML-encoded|Cross-Site Scripting - Reflected XSS into Attribute with Angle Brackets HTML-encoded]] — bypassing angle-bracket encoding by breaking out of an existing attribute instead of opening a new tag, with `"onmouseover="alert(1)`
 
 More labs coming soon.
