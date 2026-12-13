@@ -55,5 +55,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 9: [[9 - Access Control - Insecure Direct Object References|Access Control - Insecure Direct Object References]] — live chat transcripts served via sequential static filenames with no ownership check; an earlier transcript discloses another user's password
 - Lab 10: [[10 - Access Control - URL-Based Access Control Can Be Circumvented|Access Control - URL-Based Access Control Can Be Circumvented]] — a front-end block on `/admin` is bypassed by setting the `X-Original-URL` header, which the back-end trusts for routing
 - Lab 11: [[11 - Access Control - Method-Based Access Control Can Be Circumvented|Access Control - Method-Based Access Control Can Be Circumvented]] — the admin-promotion endpoint's role check only applies to `POST`; resubmitting as `GET` self-promotes a low-privilege user to administrator
+- Lab 12: [[12 - Access Control - Multi-Step Process with No Access Control on One Step|Access Control - Multi-Step Process with No Access Control on One Step]] — the role-change flow's confirmation step has no access-control check of its own, letting a low-privilege user replay it with their own session to self-promote
 
 More labs coming soon.
