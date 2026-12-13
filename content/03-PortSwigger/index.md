@@ -52,5 +52,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 6: [[6 - Access Control - User ID Controlled by Request Parameter with Unpredictable User IDs|Access Control - User ID Controlled by Request Parameter, with Unpredictable User IDs]] — same IDOR as Lab 5, but with GUIDs instead of usernames; the target's GUID is disclosed via an unrelated blog-post author link
 - Lab 7: [[7 - Access Control - User ID Controlled by Request Parameter with Data Leakage in Redirect|Access Control - User ID Controlled by Request Parameter with Data Leakage in Redirect]] — same IDOR as Lab 5, "fixed" with a redirect that still leaks the target's API key in the response body
 - Lab 8: [[8 - Access Control - User ID Controlled by Request Parameter with Password Disclosure|Access Control - User ID Controlled by Request Parameter with Password Disclosure]] — same IDOR, but the account page discloses the administrator's actual password in a masked-but-prefilled input, leading to full admin takeover
+- Lab 9: [[9 - Access Control - Insecure Direct Object References|Access Control - Insecure Direct Object References]] — live chat transcripts served via sequential static filenames with no ownership check; an earlier transcript discloses another user's password
 
 More labs coming soon.
