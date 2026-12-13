@@ -41,6 +41,7 @@ Labs on TryHackMe, PortSwigger Web Security Academy and CTFlearn, covering enume
 - [[02-TryHackMe/index|TryHackMe]] — room and CTF write-ups
 - [[03-PortSwigger/index|PortSwigger]] — lab write-ups
 - [[04-HackTheBox/index|Hack The Box]] — coming soon
+- [[05-AI-Pentest/index|AI Pentest]] — AI pentest agent benchmarks vs manual testing
 
 ## Contact
 
