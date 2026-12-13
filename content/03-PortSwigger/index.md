@@ -49,5 +49,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 3: [[3 - Access Control - User Role Controlled by Request Parameter|Access Control - User Role Controlled by Request Parameter]] — privilege escalation to administrator by editing a forgeable, client-supplied `Admin=false` cookie to `Admin=true`
 - Lab 4: [[4 - Access Control - User Role Can Be Modified in User Profile|Access Control - User Role Can Be Modified in User Profile]] — mass-assignment privilege escalation by adding an undisclosed-but-discovered `"roleid":2` field to an unrelated email-update request
 - Lab 5: [[5 - Access Control - User ID Controlled by Request Parameter|Access Control - User ID Controlled by Request Parameter]] — classic IDOR: reading another user's API key by editing the `id` query parameter on the account page
+- Lab 6: [[6 - Access Control - User ID Controlled by Request Parameter with Unpredictable User IDs|Access Control - User ID Controlled by Request Parameter, with Unpredictable User IDs]] — same IDOR as Lab 5, but with GUIDs instead of usernames; the target's GUID is disclosed via an unrelated blog-post author link
 
 More labs coming soon.
