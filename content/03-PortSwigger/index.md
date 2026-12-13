@@ -42,4 +42,8 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 8: [[8 - Cross-Site Scripting - Stored XSS into Anchor href Attribute with Double Quotes HTML-encoded|Cross-Site Scripting - Stored XSS into Anchor href Attribute with Double Quotes HTML-encoded]] — stored XSS via a `javascript:alert(1)` "Website" field value used directly as a comment author link's `href`, making quote-encoding irrelevant
 - Lab 9: [[9 - Cross-Site Scripting - Reflected XSS into a JavaScript String with Angle Brackets HTML-encoded|Cross-Site Scripting - Reflected XSS into a JavaScript String with Angle Brackets HTML-encoded]] — breaking out of a JavaScript string literal with `'-alert(1)-'`, making angle-bracket encoding irrelevant since no HTML tag needs to be opened
 
+## Access Control
+
+- Lab 1: [[1 - Access Control - Unprotected Admin Functionality|Access Control - Unprotected Admin Functionality]] — an admin panel with no authentication or authorization check, its path disclosed via `robots.txt`'s `Disallow` directive
+
 More labs coming soon.
