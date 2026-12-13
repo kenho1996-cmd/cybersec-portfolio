@@ -34,5 +34,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 
 - Lab 1: [[1 - Cross-Site Scripting - Reflected XSS into HTML Context|Cross-Site Scripting - Reflected XSS into HTML Context]] — reflected XSS in a blog search function with no output encoding, confirmed via a `<script>alert(1)</script>` payload
 - Lab 2: [[2 - Cross-Site Scripting - Stored XSS into HTML Context|Cross-Site Scripting - Stored XSS into HTML Context]] — stored XSS in a blog comment field with no output encoding, persisting a `<script>alert(1)</script>` payload that fires for every future visitor
+- Lab 3: [[3 - Cross-Site Scripting - DOM XSS in document.write Sink|Cross-Site Scripting - DOM XSS in document.write Sink]] — DOM-based XSS via `location.search` → `document.write`, breaking out of an HTML attribute context with `"><svg onload=alert(1)>`
 
 More labs coming soon.
