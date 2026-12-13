@@ -5,7 +5,7 @@ tags:
 draft: false
 ---
 
-PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots (with lab hosts and cookies redacted) and a remediation section.
+PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots (unredacted, since these are disposable per-instance lab environments, with key evidence highlighted) and a remediation section.
 
 ## SQL Injection
 
@@ -29,5 +29,9 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 ### XML Encoding
 
 - Lab 1: [[1 - SQL Injection - Filter Bypass via XML Encoding|SQL Injection - Filter Bypass via XML Encoding]] — bypassing a keyword-based WAF by encoding the SQL injection payload as XML character entities
+
+## Cross-Site Scripting (XSS)
+
+- Lab 1: [[1 - Cross-Site Scripting - Reflected XSS into HTML Context|Cross-Site Scripting - Reflected XSS into HTML Context]] — reflected XSS in a blog search function with no output encoding, confirmed via a `<script>alert(1)</script>` payload
 
 More labs coming soon.
