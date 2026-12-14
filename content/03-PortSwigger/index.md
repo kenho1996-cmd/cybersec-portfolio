@@ -58,4 +58,8 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 12: [[12 - Access Control - Multi-Step Process with No Access Control on One Step|Access Control - Multi-Step Process with No Access Control on One Step]] — the role-change flow's confirmation step has no access-control check of its own, letting a low-privilege user replay it with their own session to self-promote
 - Lab 13: [[13 - Access Control - Referer-Based Access Control|Access Control - Referer-Based Access Control]] — admin functionality is gated on the client-controlled `Referer` header; replaying a captured admin request with a forged/reused `Referer` and a different session self-promotes a low-privilege user
 
+## Authentication
+
+- Lab 1: [[1 - Authentication - Username Enumeration via Different Responses|Authentication - Username Enumeration via Different Responses]] — a subtle response-length difference between "Invalid username" and "Incorrect password" enables automated username enumeration with Burp Intruder, followed by a status-code-distinguished password brute-force
+
 More labs coming soon.
