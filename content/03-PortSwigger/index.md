@@ -61,5 +61,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 ## Authentication
 
 - Lab 1: [[1 - Authentication - Username Enumeration via Different Responses|Authentication - Username Enumeration via Different Responses]] — a subtle response-length difference between "Invalid username" and "Incorrect password" enables automated username enumeration with Burp Intruder, followed by a status-code-distinguished password brute-force
+- Lab 2: [[2 - Authentication - 2FA Simple Bypass|Authentication - 2FA Simple Bypass]] — the 2FA code prompt is just another page, not a server-enforced session stage; navigating directly to the known post-2FA URL bypasses the verification code entirely
 
 More labs coming soon.
