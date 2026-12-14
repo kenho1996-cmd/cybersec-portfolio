@@ -64,5 +64,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 2: [[2 - Authentication - 2FA Simple Bypass|Authentication - 2FA Simple Bypass]] — the 2FA code prompt is just another page, not a server-enforced session stage; navigating directly to the known post-2FA URL bypasses the verification code entirely
 - Lab 3: [[3 - Authentication - Password Reset Broken Logic|Authentication - Password Reset Broken Logic]] — the password-reset token is never actually validated server-side; deleting it and swapping the separately-supplied `username` parameter resets any account's password by name alone
 - Lab 4: [[4 - Authentication - Username Enumeration via Subtly Different Responses|Authentication - Username Enumeration via Subtly Different Responses]] — a valid username's error response differs from every other response by a single missing trailing period; Burp's Grep - Match feature catches the byte-level discrepancy that is invisible by eye
+- Lab 5: [[5 - Authentication - Broken Brute-Force Protection, Multiple Credentials per Request|Authentication - Broken Brute-Force Protection, Multiple Credentials per Request]] — the brute-force lockout counts HTTP requests, not individual credential checks; submitting a JSON array of every candidate password in one request bypasses it entirely
 
 More labs coming soon.
