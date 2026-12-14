@@ -33,7 +33,7 @@ I'm Ho Ka Po (Ken), a CNSP- and CAP-certified analytical technologist moving int
 
 ### Hands-on practice
 
-Labs on TryHackMe, PortSwigger Web Security Academy and CTFlearn, covering enumeration, SQL injection, exploitation and Linux/Windows privilege escalation. Published write-ups avoid real flags and never include certification exam content.
+Labs on TryHackMe, PortSwigger Web Security Academy and Hack The Box, covering enumeration, SQL injection, exploitation and Linux/Windows privilege escalation. Published write-ups avoid real flags and never include certification exam content.
 
 ## Navigation
 
