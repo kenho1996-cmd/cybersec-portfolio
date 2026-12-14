@@ -72,5 +72,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 ## Server-Side Request Forgery (SSRF)
 
 - Lab 1: [[1 - SSRF - Basic SSRF Against the Local Server|SSRF - Basic SSRF Against the Local Server]] — a "check stock" feature performs a server-side fetch of an attacker-controlled URL; redirecting it to `http://localhost/admin` reaches a loopback-trusted admin panel and deletes another user's account
+- Lab 2: [[2 - SSRF - Basic SSRF Against Another Back-End System|SSRF - Basic SSRF Against Another Back-End System]] — same SSRF primitive used as an internal network scanner, brute-forcing the final octet of a `192.168.0.X` range with Burp Intruder to find an admin interface on a separate internal host, then deleting a user through it
 
 More labs coming soon.
