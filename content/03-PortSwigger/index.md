@@ -69,4 +69,8 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 7: [[7 - Authentication - Username Enumeration via Response Timing|Authentication - Username Enumeration via Response Timing]] — a valid username's response is measurably slower than an invalid one; combined with an `X-Forwarded-For`-based bypass of the IP lockout, this enables a full username-then-password brute-force
 - Lab 8: [[8 - Authentication - Broken Brute-Force Protection, IP Block|Authentication - Broken Brute-Force Protection, IP Block]] — a successful login resets the IP-based failed-attempt counter; interleaving brute-force guesses against the victim with guaranteed-successful logins to my own account bypasses the lockout entirely
 
+## Server-Side Request Forgery (SSRF)
+
+- Lab 1: [[1 - SSRF - Basic SSRF Against the Local Server|SSRF - Basic SSRF Against the Local Server]] — a "check stock" feature performs a server-side fetch of an attacker-controlled URL; redirecting it to `http://localhost/admin` reaches a loopback-trusted admin panel and deletes another user's account
+
 More labs coming soon.
