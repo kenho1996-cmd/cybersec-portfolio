@@ -77,4 +77,8 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 - Lab 4: [[4 - SSRF - SSRF with Filter Bypass via Open Redirection Vulnerability|SSRF - SSRF with Filter Bypass via Open Redirection Vulnerability]] — the stock checker is locked to same-host relative paths, but an unrelated "next product" open redirect is used as a stepping stone to still reach an arbitrary internal admin host
 - Lab 5: [[5 - SSRF - SSRF with Whitelist-Based Input Filter|SSRF - SSRF with Whitelist-Based Input Filter]] — embedding credentials before a whitelisted hostname, then double-URL-encoding a `#` so the validator and the HTTP client disagree about where the URL actually ends, smuggling `localhost` past a hostname whitelist
 
+## File Upload Vulnerabilities
+
+- Lab 1: [[1 - File Upload - Remote Code Execution via Web Shell Upload|File Upload - Remote Code Execution via Web Shell Upload]] — an avatar upload feature with zero file-type validation, stored directly in a web-executable directory; uploading a one-line PHP web shell directly gives full remote code execution
+
 More labs coming soon.
