@@ -80,5 +80,6 @@ PortSwigger Web Security Academy lab write-ups. Each includes my own screenshots
 ## File Upload Vulnerabilities
 
 - Lab 1: [[1 - File Upload - Remote Code Execution via Web Shell Upload|File Upload - Remote Code Execution via Web Shell Upload]] — an avatar upload feature with zero file-type validation, stored directly in a web-executable directory; uploading a one-line PHP web shell directly gives full remote code execution
+- Lab 2: [[2 - File Upload - Web Shell Upload via Content-Type Restriction Bypass|File Upload - Web Shell Upload via Content-Type Restriction Bypass]] — the upload filter trusts the client-supplied multipart `Content-Type` field instead of the file's real content; editing it to `image/png` while keeping the `.php` extension and payload intact bypasses the whitelist entirely
 
 More labs coming soon.
