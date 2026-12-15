@@ -29,11 +29,7 @@ Only image/jpeg and image/png are allowed
 Sorry, there was an error uploading your file.
 ```
 
-This confirms the server performs *some* type check — the question is what it is actually inspecting. Sending a legitimate avatar upload to Burp Repeater shows the `Content-Type` of the overall multipart request, and more importantly reveals that the request carries a **separate, per-part** `Content-Type` field describing the uploaded file itself:
-
-![[fileupload2-3-repeater-content-type-header.png]]
-
-As a sanity check, resending the original request with a genuine JPEG unmodified confirms normal uploads succeed:
+This confirms the server performs *some* type check — the question is what it is actually inspecting. As a sanity check, resending the original request with a genuine JPEG unmodified confirms normal uploads succeed:
 
 ![[fileupload2-4-legit-jpg-uploaded.png]]
 
