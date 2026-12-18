@@ -27,8 +27,9 @@ I'm Ho Ka Po (Ken), a CNSP- and CAP-certified analytical technologist moving int
 |--------|------|
 | Held | Certified Network Security Practitioner (CNSP), The SecOps Group (Dec 2026) |
 | Held | Certified AppSec Practitioner (CAP), The SecOps Group (Dec 2026) |
+| Held (with merit) | Certified AppSec Pentester (CAPen), The SecOps Group (Dec 2026) |
 | Completed | TryHackMe Jr Penetration Tester learning path |
-| In progress | Certified AppSec Pentester (CAPen) and Certified Network Pentester (CNPen), target Dec 2026 |
+| In progress | Certified Network Pentester (CNPen), target Dec 2026 |
 | Planned | TryHackMe Junior Penetration Tester (PT1), target Jan–Feb 2027 |
 
 ### Hands-on practice
